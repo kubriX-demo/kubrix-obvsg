@@ -1,0 +1,8 @@
+site_name: "obvsg"
+site_description: "Documentation for obvsg"
+
+nav:
+  - Introduction: index.md
+
+plugins:
+  - techdocs-core
