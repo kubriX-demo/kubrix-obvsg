@@ -1,0 +1,37 @@
+teamName: kubrix
+appName: obvsg
+defaultIngressDomain: prime-gh-actions.kubrix.cloud
+repoUrl: https://github.com/kubriX-demo/kubrix-obvsg
+appType: helm
+appNamespace:
+  create: true
+  labels:
+    kubrix.io/kyverno: kubevirt-rolebinding
+stages:
+  - name: "test"
+    targetClusterStage: test
+    requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: warehouse-{{ .Values.appName }}
+      sources:
+        direct: true
+  - name: "qa"
+    targetClusterStage: test
+    requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: warehouse-{{ .Values.appName }}
+      sources:
+        stages:
+        - test
+  - name: "prod"
+    openPr: true
+    targetClusterStage: prod
+    requestedFreight:
+    - origin:
+        kind: Warehouse
+        name: warehouse-{{ .Values.appName }}
+      sources:
+        stages:
+        - qa
